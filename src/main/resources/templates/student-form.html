@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>
+		Student Form
+	</title>
+</head>
+
+<body>
+
+	<form th:action="@{/processStudentForm}" th:object="${student}" method="post">
+
+		First Name: <input type="text" th:field="${student.firstName}" />
+		
+		<br<br>
+		Last Name: <input type="text" th:field="*{lastName}" />
+		<br><br>
+		
+		<span th:if="${#fields.hasErrors('firstName')}"
+							th.errors="*{firstName}"
+							class="error"></span>
+						
+
+			<input type="submit" value="Submit" />
+	</form>
+
+</body>
+
+</html>
